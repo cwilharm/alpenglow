@@ -19,6 +19,7 @@ Start:
 import base64
 import io
 import zipfile
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -1338,6 +1339,21 @@ Deaktiviert: Outline `--line`, Text `--text-muted`, kein Versatz.
 # =========================================================================== #
 #  Streamlit UI
 # =========================================================================== #
+DEMO_IMAGE = Path(__file__).resolve().parent / "demobild.jpg"
+
+
+class DemoUpload:
+    """Verhält sich wie eine hochgeladene Datei, liest aber das mitgelieferte Demobild."""
+
+    def __init__(self, path: Path):
+        self.name = path.name
+        self.file_id = f"demo-{path.stat().st_mtime_ns}"
+        self._path = path
+
+    def getvalue(self) -> bytes:
+        return self._path.read_bytes()
+
+
 def load_image(data: bytes, max_side: int) -> np.ndarray:
     img = Image.open(io.BytesIO(data))
     arr = np.array(
@@ -1657,12 +1673,20 @@ def main():
         accept_multiple_files=True,
     )
     if not uploads:
-        st.info(
-            "Lade ein Bergfoto hoch, am besten mit klarem Grat und ruhigem Himmel. "
-            "Für eine Serie mehrere Fotos gleichzeitig auswählen: Alle werden mit denselben "
-            "Einstellungen und demselben Korn gedruckt."
-        )
-        return
+        # Ohne eigenes Foto startet die App direkt mit dem Demobild.
+        if DEMO_IMAGE.exists():
+            uploads = [DemoUpload(DEMO_IMAGE)]
+            st.caption(
+                "Vorschau mit dem Demobild. Lade oben ein eigenes Bergfoto hoch, am besten mit "
+                "klarem Grat und ruhigem Himmel. Mehrere Fotos auf einmal starten den Serienmodus."
+            )
+        else:
+            st.info(
+                "Lade ein Bergfoto hoch, am besten mit klarem Grat und ruhigem Himmel. "
+                "Für eine Serie mehrere Fotos gleichzeitig auswählen: Alle werden mit denselben "
+                "Einstellungen und demselben Korn gedruckt."
+            )
+            return
 
     settings = dict(
         mode=mode,
