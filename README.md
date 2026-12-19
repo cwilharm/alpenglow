@@ -1,5 +1,7 @@
 # Alpenglow Studio
 
+*Built with Claude over one evening of iterations: starting from hex values sampled out of a phone photo of a pink Norwegian sky, through a skyline search rewritten twice and a print grain rebuilt until it stopped looking like a grid, to the decision to print the sky as well, because a smooth gradient next to screen-printed rock gave the trick away.*
+
 Upload a mountain photo and get it back as a screen print: the app detects the sky, replaces it with a sunset gradient, and prints sky and mountains in a few ink colors on the same paper.
 
 ![Alpenglow Studio: demo image with the preset "Norwegen · Rosa Polarhimmel"](assets/hero_norwegen.jpg)
@@ -56,4 +58,4 @@ streamlit run app.py
 
 ## Credits
 
-Demo photo by Prashant Bhati on [Unsplash](https://unsplash.com/photos/sNJmj60mNx8).
+Demo photo (`demobild.jpg`) by [Prashant Bhati](https://unsplash.com/@prashant_2075) on [Unsplash](https://unsplash.com/photos/sNJmj60mNx8).
