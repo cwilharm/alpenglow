@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
-.DS_Store
-.streamlit/secrets.toml
-*_alpenglow.png
-*_alpenglow.zip
-publish_to_github.sh
